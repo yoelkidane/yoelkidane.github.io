@@ -3,6 +3,9 @@ import Fuse from 'fuse.js'
 import { useVS } from '../data/store'
 import { iconForFile } from '../data/icons'
 
+const INDENTATION_SIZE = 16
+const BASE_INDENT = 16
+
 function buildTree(files) {
   const root = {}
 
@@ -25,7 +28,15 @@ function buildTree(files) {
   return root
 }
 
-function ExplorerTree({ node, prefix = [], onOpen, expanded, setExpanded }) {
+function ExplorerTree({
+  node,
+  prefix = [],
+  onOpen,
+  expanded,
+  setExpanded,
+  activePath,
+  depth = 0,
+}) {
   return (
     <div>
       {Object.entries(node).map(([name, value]) => {
@@ -39,6 +50,7 @@ function ExplorerTree({ node, prefix = [], onOpen, expanded, setExpanded }) {
             <div key={path}>
               <div
                 className="file-item"
+                style={{ paddingLeft: BASE_INDENT + depth * INDENTATION_SIZE }}
                 onClick={() =>
                   setExpanded({ ...expanded, [path]: !isOpen })
                 }
@@ -56,31 +68,31 @@ function ExplorerTree({ node, prefix = [], onOpen, expanded, setExpanded }) {
               </div>
 
               {isOpen && (
-                <div className="ml-4">
-                  <ExplorerTree
-                    node={value}
-                    prefix={[...prefix, name]}
-                    onOpen={onOpen}
-                    expanded={expanded}
-                    setExpanded={setExpanded}
-                  />
-                </div>
+                <ExplorerTree
+                  node={value}
+                  prefix={[...prefix, name]}
+                  onOpen={onOpen}
+                  expanded={expanded}
+                  setExpanded={setExpanded}
+                  activePath={activePath}
+                  depth={depth + 1}
+                />
               )}
             </div>
           )
         }
 
         const file = value.__file
+        const isActive = file.path === activePath
 
         return (
           <div
             key={path}
-            className="file-item"
+            className={`file-item${isActive ? ' bg-white/10 text-white' : ''}`}
+            style={{ paddingLeft: BASE_INDENT + depth * INDENTATION_SIZE }}
             onClick={() => onOpen(file.path)}
           >
-            <span
-              className={`codicon ${iconForFile(file)}`}
-            />
+            <span className={`codicon ${iconForFile(file)}`} />
             <span className="truncate">{name}</span>
           </div>
         )
@@ -89,7 +101,7 @@ function ExplorerTree({ node, prefix = [], onOpen, expanded, setExpanded }) {
   )
 }
 
-function SearchSidebar({ files, openFile }) {
+function SearchSidebar({ files, openFile, activePath }) {
   const [query, setQuery] = useState('')
 
   const fuse = useMemo(
@@ -117,19 +129,22 @@ function SearchSidebar({ files, openFile }) {
           className="input-like w-full"
         />
 
-        <div className="max-h-[calc(100vh-200px)] overflow-auto pr-1">
-          {results.map((file) => (
-            <div
-              key={file.path}
-              className="file-item"
-              onClick={() => openFile(file.path)}
-            >
-              <span
-                className={`codicon ${iconForFile(file)}`}
-              />
-              <span className="truncate">{file.path}</span>
-            </div>
-          ))}
+        <div className="max-h-[calc(100vh-200px)] overflow-auto py-1">
+          {results.map((file) => {
+            const isActive = file.path === activePath
+            return (
+              <div
+                key={file.path}
+                className={`file-item${
+                  isActive ? ' bg-white/10 text-white' : ''
+                }`}
+                onClick={() => openFile(file.path)}
+              >
+                <span className={`codicon ${iconForFile(file)}`} />
+                <span className="truncate">{file.path}</span>
+              </div>
+            )
+          })}
 
           {results.length === 0 && (
             <div className="px-3 py-2 text-sm text-neutral-400">
@@ -142,7 +157,7 @@ function SearchSidebar({ files, openFile }) {
   )
 }
 
-function ExplorerSidebar({ files, openFile }) {
+function ExplorerSidebar({ files, openFile, activePath }) {
   const [expanded, setExpanded] = useState({})
   const tree = useMemo(() => buildTree(files), [files])
 
@@ -155,6 +170,7 @@ function ExplorerSidebar({ files, openFile }) {
           onOpen={openFile}
           expanded={expanded}
           setExpanded={setExpanded}
+          activePath={activePath}
         />
       </div>
     </aside>
@@ -162,11 +178,23 @@ function ExplorerSidebar({ files, openFile }) {
 }
 
 export default function Sidebar({ section }) {
-  const { files, openFile } = useVS()
+  const { files, openFile, activePath } = useVS()
 
   if (section === 'search') {
-    return <SearchSidebar files={files} openFile={openFile} />
+    return (
+      <SearchSidebar
+        files={files}
+        openFile={openFile}
+        activePath={activePath}
+      />
+    )
   }
 
-  return <ExplorerSidebar files={files} openFile={openFile} />
+  return (
+    <ExplorerSidebar
+      files={files}
+      openFile={openFile}
+      activePath={activePath}
+    />
+  )
 }
