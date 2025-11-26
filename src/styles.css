@@ -113,3 +113,7 @@ kbd         { @apply bg-black/40 px-1 py-0.5 rounded border border-white/10 text
   -webkit-mask: url('/icons/rl.png') no-repeat center / contain;
           mask: url('/icons/rl.png') no-repeat center / contain;
 }
+
+.editor-pane {
+  scrollbar-gutter: stable;
+}

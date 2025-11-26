@@ -136,7 +136,9 @@ function LePredictHeader({ title, tagline, stack, repoLink }) {
 
       {/* small overview box */}
       <div className="mt-2 md:mt-0 w-full max-w-[320px] md:justify-self-end rounded-md border border-white/10 bg-white/[0.02] px-3 py-2 text-[11px] text-neutral-200">
-        <SmallHeading>Project overview</SmallHeading>
+        <h3 className="text-[13px] uppercase tracking-wide text-neutral-400 mb-1">
+          Project Overview
+        </h3>
         <div className="space-y-1.5">
           {OVERVIEW.map((item) => (
             <div

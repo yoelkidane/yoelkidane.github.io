@@ -1,4 +1,3 @@
-// src/components/EditorPane.jsx
 import ReactMarkdown from 'react-markdown'
 import { Prism as SyntaxHighlighter } from 'react-syntax-highlighter'
 import { vscDarkPlus } from 'react-syntax-highlighter/dist/esm/styles/prism'
@@ -17,8 +16,8 @@ import FrontierBrainPage from '../components/FrontierBrainPage'
 import LePredictPage from '../components/LePredictPage'
 import ExperiencePage from '../components/ExperiencePage'
 
-const GITHUB_PANEL_PATH = 'GitHub'      // must match ActivityBar label
-const CONTACT_PANEL_PATH = 'Contact Me' // must match ActivityBar label
+const GITHUB_PANEL_PATH = 'GitHub'
+const CONTACT_PANEL_PATH = 'Contact Me'
 
 // Maps page templates to their React components
 const TEMPLATE_COMPONENTS = {
@@ -135,25 +134,18 @@ export default function EditorPane() {
       : null
 
   return (
-    <div className="h-full overflow-auto p-4 md:p-6">
-      {!file && (
-        <div className="text-neutral-400 text-sm">
-          Open a file from the Explorer or press <kbd>Ctrl</kbd>+
-          <kbd>P</kbd> to search.
-        </div>
-      )}
+  <div className="editor-pane h-full overflow-y-scroll overflow-x-hidden p-4 md:p-6">
+    {!file && (
+      <div className="text-neutral-400 text-sm">
+        Open a file from the Explorer or press <kbd>Ctrl</kbd>+
+        <kbd>P</kbd> to search.
+      </div>
+    )}
 
-      {/* Template-aware pages */}
-      {isPage && PageComponent && <PageComponent file={file} />}
-
-      {/* Markdown files */}
-      {file && file.kind === 'md' && <MarkdownView file={file} />}
-
-      {/* Code files */}
-      {file && file.kind === 'code' && <CodeView file={file} />}
-
-      {/* Binary / asset files */}
-      {file && file.kind === 'asset' && <AssetView file={file} />}
-    </div>
+    {isPage && PageComponent && <PageComponent file={file} />}
+    {file && file.kind === 'md' && <MarkdownView file={file} />}
+    {file && file.kind === 'code' && <CodeView file={file} />}
+    {file && file.kind === 'asset' && <AssetView file={file} />}
+  </div>
   )
 }
