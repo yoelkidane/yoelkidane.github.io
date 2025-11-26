@@ -1,0 +1,115 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Layout */
+.vscode-frame { @apply grid grid-rows-[30px_1fr_22px] h-screen overflow-hidden; }
+.titlebar     { @apply bg-vsc-titlebar text-neutral-200 border-b border-vsc-border flex items-center px-2 gap-2; }
+.activitybar  { @apply bg-vsc-activity w-[70px] flex flex-col items-center py-2 gap-3 border-r border-vsc-border; }
+.sidebar      { @apply bg-vsc-sidebar border-r border-vsc-border min-w-[260px] max-w-[320px]; }
+.main         { @apply bg-vsc-editor; }
+.statusbar    {
+  @apply bg-vsc-panel text-neutral-200 text-xs px-3 flex items-center justify-between;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.pane { @apply grid grid-rows-[40px_1fr] min-h-0 min-w-0; }
+
+
+/* Tabs */
+.tabs {
+  @apply bg-vsc-panel border-b border-vsc-border h-10 w-full flex items-end flex-nowrap
+         overflow-x-auto whitespace-nowrap;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+.tab {
+  @apply px-4 h-10 flex items-center text-[15px] border-r border-vsc-border cursor-pointer shrink-0;
+}
+
+.tab-active   { @apply bg-vsc-tabActive text-white; }
+.tab-inactive { @apply bg-vsc-tabInactive text-neutral-300; }
+
+.with-bar {
+  position: relative;
+}
+
+.with-bar::before {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  background-color: #0078d4;
+  border-top-left-radius: 2px;
+  border-top-right-radius: 2px;
+}
+
+
+/* Explorer */
+.explorer-title {
+  @apply h-10 px-3 text-xs uppercase tracking-wider flex items-center text-neutral-400 border-b border-vsc-border;
+}
+
+.file-item {
+  @apply flex items-center gap-3 px-4 py-1.5 text-[15px] hover:bg-white/5 cursor-pointer;
+}
+
+.file-item .codicon {
+  font-size: 1.125rem;
+  margin-right: 0;
+}
+
+.input-like { @apply bg-[#2a2a2a] border border-vsc-border rounded px-2 py-1 text-sm outline-none; }
+kbd         { @apply bg-black/40 px-1 py-0.5 rounded border border-white/10 text-[11px]; }
+
+
+/* Scrollbar */
+::-webkit-scrollbar       { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: #2a2a2a; border-radius: 10px; }
+
+
+/* Markdown styling */
+.editor-markdown h1 { @apply text-2xl font-semibold mb-2; }
+.editor-markdown h2 { @apply text-xl font-semibold mt-4 mb-2; }
+.editor-markdown p  { @apply text-neutral-300 leading-7 mb-3; }
+.editor-markdown ul { @apply list-disc ml-6 space-y-1; }
+.editor-markdown a  { @apply text-vsc-accent underline; }
+
+
+/* All icons */
+.icon-vscode,
+.icon-frontierbrain,
+.icon-airport,
+.icon-rl {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-color: currentColor;
+}
+
+.icon-vscode {
+  -webkit-mask: url('/icons/vscode.svg') no-repeat center / contain;
+          mask: url('/icons/vscode.svg') no-repeat center / contain;
+}
+
+.icon-frontierbrain {
+  -webkit-mask: url('/icons/frontierbrain.png') no-repeat center / contain;
+          mask: url('/icons/frontierbrain.png') no-repeat center / contain;
+}
+
+.icon-airport {
+  -webkit-mask: url('/icons/airport.png') no-repeat center / contain;
+          mask: url('/icons/airport.png') no-repeat center / contain;
+}
+
+.icon-rl {
+  -webkit-mask: url('/icons/rl.png') no-repeat center / contain;
+          mask: url('/icons/rl.png') no-repeat center / contain;
+}
