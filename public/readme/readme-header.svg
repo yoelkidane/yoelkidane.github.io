@@ -1,0 +1,23 @@
+<svg width="100%" viewBox="0 0 1100 178" xmlns="http://www.w3.org/2000/svg" role="img">
+  <rect width="1100" height="178" fill="#0d1117" />
+  <rect x="8" y="12" width="1084" height="28" rx="10" fill="#0d1117" />
+  <circle cx="26" cy="26" r="6" fill="#f97373"/>
+  <circle cx="46" cy="26" r="6" fill="#fde047"/>
+  <circle cx="66" cy="26" r="6" fill="#4ade80"/>
+  <text x="90" y="31" fill="#8b949e" font-size="14"
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif">
+    yoelkidane / vs-portfolio
+  </text>
+  <text x="550" y="115" text-anchor="middle"
+        fill="#c9d1d9"
+        font-size="60" font-weight="700"
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif">
+    vs-portfolio
+  </text>
+  <text x="550" y="160" text-anchor="middle"
+        fill="#8b949e"
+        font-size="24"
+        font-family="system-ui, -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif">
+    my portfolio, stylized as a VS Code environment!
+  </text>
+</svg>
